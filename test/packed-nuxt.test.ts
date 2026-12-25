@@ -23,16 +23,18 @@ describe('isolated Nuxt compatibility consumers', () => {
     expect(dependencies.nuxt).toBe('4.5.2')
   })
 
-  it('installs the Vue and Vue Router versions declared as framework peers', () => {
+  it('installs the Vue, Vue Router and Nitro versions declared as framework peers', () => {
     const environment = nuxtCompatibilityEnvironment('nightly', {
       'version': '5.0.0-test.1',
       'peerDependencies.vue': '^3.5.45',
       'peerDependencies.vue-router': '^5.5.1',
+      'peerDependencies.nitro': '*',
     })
     expect(packedNuxtDependencies({ nuxt: '4.5.2', vue: '3.5.42' }, environment)).toEqual({
       'nuxt': 'npm:nuxt-nightly@5.0.0-test.1',
       'vue': '^3.5.45',
       'vue-router': '^5.5.1',
+      'nitro': '*',
     })
   })
 
