@@ -1,1 +1,4 @@
+# In a linked worktree git exports GIT_DIR, which sends the release tests' fixture
+# commits to this repository instead of their temporary ones.
+unset $(git rev-parse --local-env-vars)
 bun run check
