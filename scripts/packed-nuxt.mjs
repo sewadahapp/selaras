@@ -8,6 +8,8 @@ export function packedNuxtDependencies(dependencies, env = process.env) {
     ...(env.SELARAS_NUXT_VERSION && { nuxt: env.SELARAS_NUXT_VERSION }),
     ...(env.SELARAS_NUXT_VUE_VERSION && { vue: env.SELARAS_NUXT_VUE_VERSION }),
     ...(env.SELARAS_NUXT_VUE_ROUTER_VERSION && { 'vue-router': env.SELARAS_NUXT_VUE_ROUTER_VERSION }),
+    // Nuxt 5 leaves its server engine to the app, as an optional peer.
+    ...(env.SELARAS_NUXT_NITRO_VERSION && { nitro: env.SELARAS_NUXT_NITRO_VERSION }),
   }
 }
 
@@ -53,6 +55,7 @@ export function nuxtCompatibilityEnvironment(channel, metadata) {
     SELARAS_NUXT_EXPECTED_VERSION: metadata.version,
     SELARAS_NUXT_VUE_VERSION: vueVersion,
     SELARAS_NUXT_VUE_ROUTER_VERSION: metadata['peerDependencies.vue-router'] ?? '',
+    SELARAS_NUXT_NITRO_VERSION: metadata['peerDependencies.nitro'] ?? '',
     SELARAS_NUXT_COMPATIBILITY_VERSION: target.compatibilityVersion ?? '',
   }
 }

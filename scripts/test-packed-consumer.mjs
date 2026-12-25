@@ -458,7 +458,10 @@ try {
   console.log(`[packed] Nuxt ${installedPackedNuxt(consumerRequire)}, Vue ${dependencies.vue}, Tailwind ${dependencies.tailwindcss}`)
   const nuxtCli = join(dirname(consumerRequire.resolve('nuxt/package.json')), 'bin/nuxt.mjs')
   run('build a fresh consumer without a separate prepare step', process.execPath, [nuxtCli, 'build'])
-  const generatedComponents = readFileSync(join(consumerDir, '.nuxt/components.d.ts'), 'utf8')
+  // Nuxt 5 generates the component declarations under types/.
+  const componentTypes = ['.nuxt/components.d.ts', '.nuxt/types/components.d.ts'].map(path => join(consumerDir, path)).find(path => existsSync(path))
+  assert.ok(componentTypes, 'Nuxt must generate component declarations')
+  const generatedComponents = readFileSync(componentTypes, 'utf8')
   for (const publicName of ['SColumn', 'SColumnGroup'])
     assert.match(generatedComponents, new RegExp(`\\b${publicName}\\b`), `${publicName} must be registered from the published package`)
   const generatedImports = readFileSync(join(consumerDir, '.nuxt/imports.d.ts'), 'utf8')
