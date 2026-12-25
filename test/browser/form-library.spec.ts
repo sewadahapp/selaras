@@ -125,7 +125,7 @@ test('uses the opt-in DatePicker modal presentation on a narrow viewport', async
   await rangeTrigger.click()
   const rangeDialog = page.getByRole('dialog', { name: 'Date range picker', exact: true })
   await expect(rangeDialog).toBeVisible()
-  await expect(rangeDialog.getByRole('heading', { level: 2 })).toBeVisible()
+  await expect(rangeDialog.getByRole('heading', { name: 'Date range picker', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(rangeDialog).toBeHidden()
 
