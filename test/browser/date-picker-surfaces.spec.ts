@@ -43,6 +43,7 @@ for (const dark of [false, true]) {
         await expect(button).toHaveCSS('box-shadow', /2px/)
         await button.press('Enter')
         await expect(button).toHaveAttribute('aria-expanded', 'true')
+        await expect(page.getByRole('dialog')).toBeVisible()
         await page.keyboard.press('Escape')
         await expect(button).toBeFocused()
         await expect(button).toHaveAttribute('aria-expanded', 'false')

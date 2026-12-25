@@ -1,5 +1,5 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
 import Popover from '../../src/runtime/components/Popover.vue'
 
@@ -22,7 +22,8 @@ describe('popover', () => {
       slots: { content: () => 'Popover body' },
     })
 
-    expect(document.body.textContent).toContain('Popover body')
+    // Reka loads the panel on first open, so it can arrive after mount.
+    await vi.waitFor(() => expect(document.body.textContent).toContain('Popover body'))
   })
 
   it('renders nothing from the content slot when closed', async () => {
@@ -242,7 +243,7 @@ describe('popover', () => {
       slots: { content: () => 'Body' },
     })
 
-    expect(document.getElementById('__nuxt')?.getAttribute('aria-hidden')).toBe('true')
+    await vi.waitFor(() => expect(document.getElementById('__nuxt')?.getAttribute('aria-hidden')).toBe('true'))
   })
 
   it('is non-modal by default - does not hide the rest of the page', async () => {

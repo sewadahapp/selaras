@@ -154,7 +154,8 @@ defineExpose({ focusSearch, searchElement: computed(() => searchInput.value?.$el
       {{ messages.noResultsFound }}
     </slot>
   </div>
-  <ComboboxEmpty v-else-if="!listbox && !(creatable && multiple)" v-bind="emptyProps">
+  <!-- Reka 2.12 marks this as a disabled option, which is only valid inside the listbox below. -->
+  <ComboboxEmpty v-else-if="!listbox && !(creatable && multiple)" v-bind="emptyProps" :role="undefined" :aria-disabled="undefined">
     <slot name="empty-filter">
       {{ messages.noResultsFound }}
     </slot>

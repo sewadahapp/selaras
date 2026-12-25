@@ -1,6 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import CodeTree from '../../src/runtime/components/CodeTree.vue'
 import Theme from '../../src/runtime/components/Theme.vue'
@@ -35,9 +35,7 @@ describe('codeTree', () => {
     const wrapper = await mountSuspended(CodeTree, { props: { items } })
 
     await wrapper.findAll('button').find(button => button.text().includes('App.vue'))!.trigger('click')
-    await flushPromises()
-
-    expect(wrapper.findAll('pre code .line')).toHaveLength(3)
+    await vi.waitFor(() => expect(wrapper.findAll('pre code .line')).toHaveLength(3), { timeout: 5000 })
   })
 
   it('clicking a different file swaps the shown content', async () => {
@@ -82,8 +80,6 @@ describe('codeTree', () => {
     const wrapper = await mountSuspended(defineComponent({
       render: () => mode ? h(Theme, { as: 'section', mode }, () => h(CodeTree, { items })) : h(CodeTree, { items }),
     }))
-    await flushPromises()
-
-    expect(wrapper.find('code.selaras-code-tree-code').attributes('data-selaras-code-mode')).toBe(expected)
+    await vi.waitFor(() => expect(wrapper.find('code.selaras-code-tree-code').attributes('data-selaras-code-mode')).toBe(expected), { timeout: 5000 })
   })
 })
