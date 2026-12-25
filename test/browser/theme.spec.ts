@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import { expect, test } from '@nuxt/test-utils/playwright'
 
 test('preserves semantic role markup through SSR hydration', async ({ page, goto }) => {
@@ -144,6 +145,18 @@ test('uses owned foundation defaults independently of unrelated inherited variab
   await expect.poll(async () => page.locator('#builtin-foundation-button').evaluate(element => getComputedStyle(element).backgroundColor)).toBe(foundation)
 })
 
+// Text buttons blend their hover and pressed leaves with the default text color.
+async function mixedText(page: Page, leaf: string, percent: number) {
+  return page.evaluate(([leaf, percent]) => {
+    const probe = document.createElement('span')
+    probe.style.color = `color-mix(in srgb, ${leaf} ${percent}%, var(--selaras-resolved-text-default))`
+    document.body.appendChild(probe)
+    const color = getComputedStyle(probe).color
+    probe.remove()
+    return color
+  }, [leaf, percent] as const)
+}
+
 test('uses distinct semantic leaves for built-in and custom Button variants and states', async ({ page, goto }) => {
   await goto('/', { waitUntil: 'hydration' })
   for (const role of ['primary', 'enterprise']) {
@@ -173,9 +186,9 @@ test('uses distinct semantic leaves for built-in and custom Button variants and 
     await expect(soft).toHaveCSS('background-color', 'rgb(60, 70, 80)')
     await page.mouse.up()
     await text.hover()
-    await expect(text).toHaveCSS('color', 'rgb(80, 90, 100)')
+    await expect(text).toHaveCSS('color', await mixedText(page, 'rgb(80 90 100)', 60))
     await page.mouse.down()
-    await expect(text).toHaveCSS('color', 'rgb(90, 100, 110)')
+    await expect(text).toHaveCSS('color', await mixedText(page, 'rgb(90 100 110)', 40))
     await expect(text).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await page.mouse.up()
     await page.keyboard.press('Tab')

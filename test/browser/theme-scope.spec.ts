@@ -128,7 +128,7 @@ test('isolates explicit modes, inherited partial tokens and body portals through
   await expect(page.locator('#portal-native')).toHaveCSS('color-scheme', 'light')
   await expect(page.locator('#modal-native')).toHaveCSS('color-scheme', 'light')
   await expect(page.locator('#invalid-radio label').first()).toHaveAttribute('data-selaras-mode', 'light')
-  await expect(page.locator('[role="listbox"][data-selaras-color="primary"]')).toHaveAttribute('data-selaras-mode', 'light')
+  await expect(page.locator('[data-selaras-color="primary"]:has(> [role="listbox"])')).toHaveAttribute('data-selaras-mode', 'light')
   await expect(page.locator('[data-selaras-color="primary"]').filter({ has: page.locator('input[value="#112233"]') })).toHaveAttribute('data-selaras-mode', 'light')
   await page.locator('html').evaluate(element => element.classList.add('dark'))
   await expect(page.locator('#global-theme')).toHaveCSS('background-color', 'rgb(160, 176, 192)')
