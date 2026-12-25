@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.6.0
+
+[compare changes](https://github.com/sewadahapp/selaras/compare/selaras-v1.5.1...selaras-v1.6.0)
+
+### 🤖 Other changes
+
+- Merge pull request #63 from sewadahapp/build/tailwind-variants-v4 ([c7cd6fa](https://github.com/sewadahapp/selaras/commit/c7cd6fab3011dda2cec871b91fc749b1b36d13d6))
+- **build(deps):** upgrade tailwind-variants to v4 ([bc2ecbb](https://github.com/sewadahapp/selaras/commit/bc2ecbb2cae961363f643d1dae70830c6031a249))
+
 ## v1.5.1
 
 [compare changes](https://github.com/sewadahapp/selaras/compare/selaras-v1.5.0...selaras-v1.5.1)
