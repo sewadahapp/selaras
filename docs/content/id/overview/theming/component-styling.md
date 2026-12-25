@@ -77,7 +77,7 @@ Gunakan token tema untuk nilai desain. Gunakan `:ui` saat Anda ingin mengubah ke
 
 Setiap key `:ui` adalah slot komponen.
 
-String menambahkan kelas. Selaras menggabungkan kelas Tailwind yang bertentangan dengan `tailwind-merge`.
+String menambahkan kelas. Selaras menggabungkan kelas Tailwind yang bertentangan dengan `tailwind-variants`.
 
 Objek dapat berisi `class` dan atribut Vue lainnya:
 

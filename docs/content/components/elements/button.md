@@ -187,7 +187,7 @@ button - see the [Props](#props) table below.
 ### Custom `:ui`
 
 Every slot can be overridden without fighting the defaults — the override is
-tailwind-merge'd, so conflicting utilities resolve instead of both applying.
+merged by `tailwind-variants`, so conflicting utilities resolve instead of both applying.
 
 ```vue-html
 <SButton :ui="{ base: 'rounded-full' }">Pill button</SButton>

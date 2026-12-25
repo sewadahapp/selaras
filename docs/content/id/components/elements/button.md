@@ -156,7 +156,7 @@ Tombol berdampingan yang bergabung secara visual menjadi satu unit adalah kompon
 
 ### Custom `:ui`
 
-Setiap slot dapat ditimpa tanpa melawan default - override di-tailwind-merge'd, jadi utilitas yang bertentangan resolve daripada keduanya diterapkan.
+Setiap slot dapat ditimpa tanpa melawan default - override digabungkan oleh `tailwind-variants`, jadi utilitas yang bertentangan resolve daripada keduanya diterapkan.
 
 ```vue-html
 <SButton :ui="{ base: 'rounded-full' }">Pill button</SButton>
