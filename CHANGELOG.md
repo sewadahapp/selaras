@@ -1,5 +1,30 @@
 # Changelog
 
+## v1.5.1
+
+[compare changes](https://github.com/sewadahapp/selaras/compare/selaras-v1.5.0...selaras-v1.5.1)
+
+### 🚀 Enhancements
+
+- **feat(mcp):** stabilize the tool API for v1 ([9be1458](https://github.com/sewadahapp/selaras/commit/9be145885a1b2f23a3fe104d4e87845e76d772c5))
+
+### 🩹 Fixes
+
+- **fix(select):** keep the no-results message out of the option role ([f3d12a9](https://github.com/sewadahapp/selaras/commit/f3d12a977dc9eafdbe14ab4f41f26aa43a1ac7c6))
+
+### 📖 Documentation
+
+- **docs(navigation-menu):** use an interface in metadata examples ([3d963b3](https://github.com/sewadahapp/selaras/commit/3d963b3610ee6ccf5627f2dc213ee54cd167807f))
+- **docs(menus):** move upgrade guidance into component guides ([0671538](https://github.com/sewadahapp/selaras/commit/06715388564217f4ebe658ae322b54b7ed2110e6))
+- **docs(menus):** clarify item metadata and v1.5 upgrade behavior ([9257efe](https://github.com/sewadahapp/selaras/commit/9257efea300ab26b8c3df30baf33b61396108a63))
+
+### 🤖 Other changes
+
+- Merge pull request #60 from sewadahapp/build/dependency-refresh ([1a59b40](https://github.com/sewadahapp/selaras/commit/1a59b40287f466546b4d639482c93c69496a8d7d))
+- **build(deps):** refresh the lockfile within current ranges ([b6b0ff1](https://github.com/sewadahapp/selaras/commit/b6b0ff15eadd05cc5ee778c03a938dec0cd62431))
+- Merge pull request #59 from sewadahapp/feat/mcp-v1-readiness ([83b8b4a](https://github.com/sewadahapp/selaras/commit/83b8b4a79403c4fb2dea02331f3b339542ec12ef))
+- Merge pull request #58 from sewadahapp/docs/menu-v15-guidance ([a15c1b5](https://github.com/sewadahapp/selaras/commit/a15c1b5739ad0e604197f538bf7cd1d48fbc9f5c))
+
 ## v1.5.0
 
 [compare changes](https://github.com/sewadahapp/selaras/compare/selaras-v1.4.0...selaras-v1.5.0)

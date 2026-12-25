@@ -1,7 +1,7 @@
 {
   "name": "@sewadah/selaras-docs",
   "type": "module",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "description": "Nuxt Content documentation layer for Selaras",
   "repository": {
     "type": "git",

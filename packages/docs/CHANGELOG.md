@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.4.7
+
+[compare changes](https://github.com/sewadahapp/selaras/compare/selaras-docs-v1.4.6...selaras-docs-v1.4.7)
+
+### 🤖 Other changes
+
+- Merge pull request #60 from sewadahapp/build/dependency-refresh ([1a59b40](https://github.com/sewadahapp/selaras/commit/1a59b40287f466546b4d639482c93c69496a8d7d))
+- **build(deps):** refresh the lockfile within current ranges ([b6b0ff1](https://github.com/sewadahapp/selaras/commit/b6b0ff15eadd05cc5ee778c03a938dec0cd62431))
+
+Published against `@sewadah/selaras` ^1.5.1.
+
 ## v1.4.6
 
 [compare changes](https://github.com/sewadahapp/selaras/compare/selaras-docs-v1.4.5...selaras-docs-v1.4.6)
