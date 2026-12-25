@@ -32,7 +32,7 @@ Tidak ada prop `size` - berikan kelas ukuran Tailwind apa pun yang Anda butuhkan
 <SIcon name="hugeicons:checkmark-circle-01" color="success" />
 ```
 
-`class="text-[var(--selaras-resolved-color-danger-text)]"` masih menggantikan `color` jika Anda membutuhkan sesuatu yang tidak dicakup role preset - keduanya melewati tailwind-merge, jadi kelas `text-*` apa pun yang Anda tambahkan menang.
+`class="text-[var(--selaras-resolved-color-danger-text)]"` masih menggantikan `color` jika Anda membutuhkan sesuatu yang tidak dicakup role preset - keduanya digabungkan oleh `tailwind-variants`, jadi kelas `text-*` apa pun yang Anda tambahkan menang.
 
 ### Mengganti set ikon default
 

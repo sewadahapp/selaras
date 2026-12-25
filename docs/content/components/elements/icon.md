@@ -49,7 +49,7 @@ registered semantic role to force a specific color instead:
 
 A plain `class="text-[var(--selaras-resolved-color-danger-text)]"` still overrides `color` if you need
 something the preset roles don't cover - both flow through the same
-tailwind-merge, so whichever `text-*` class you add wins.
+`tailwind-variants`, so whichever `text-*` class you add wins.
 
 ### Overriding the default icon set
 

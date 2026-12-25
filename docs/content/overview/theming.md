@@ -990,7 +990,7 @@ or attributes for one component instance.
 Each `:ui` key is a component slot.
 
 A string adds classes. Selaras merges conflicting Tailwind classes with
-`tailwind-merge`.
+`tailwind-variants`.
 
 An object can contain `class` and other Vue attributes:
 
