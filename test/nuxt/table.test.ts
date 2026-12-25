@@ -175,8 +175,11 @@ describe('table', () => {
 
     await filterButton.trigger('click')
     await nextTick()
-    const filterInput = document.body.querySelector<HTMLInputElement>('input[aria-label="Filter Name"]')
-    expect(filterInput).not.toBeNull()
+    const filterInput = await vi.waitFor(() => {
+      const input = document.body.querySelector<HTMLInputElement>('input[aria-label="Filter Name"]')
+      expect(input).not.toBeNull()
+      return input
+    })
     expect(wrapper.emitted('update:sorting')).toBeUndefined()
 
     filterInput!.value = 'ali'

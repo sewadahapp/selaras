@@ -1,5 +1,5 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import ColorPicker from '../../src/runtime/components/ColorPicker.vue'
 import FormField from '../../src/runtime/components/FormField.vue'
@@ -18,10 +18,10 @@ describe('colorPicker', () => {
   it('starts its popover at the trigger edge and allows an alignment override', async () => {
     let wrapper = await mountSuspended(ColorPicker, { props: { open: true } })
     try {
-      expect(document.body.querySelector('[role=dialog]')?.getAttribute('data-align')).toBe('start')
+      await vi.waitFor(() => expect(document.body.querySelector('[role=dialog]')?.getAttribute('data-align')).toBe('start'))
       wrapper.unmount()
       wrapper = await mountSuspended(ColorPicker, { props: { open: true, positioning: { align: 'center' } } })
-      expect(document.body.querySelector('[role=dialog]')?.getAttribute('data-align')).toBe('center')
+      await vi.waitFor(() => expect(document.body.querySelector('[role=dialog]')?.getAttribute('data-align')).toBe('center'))
     }
     finally {
       wrapper.unmount()

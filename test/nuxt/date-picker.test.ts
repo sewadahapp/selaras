@@ -2,7 +2,7 @@ import type { DateValue } from '@internationalized/date'
 import type { DOMWrapper } from '@vue/test-utils'
 import { CalendarDate, CalendarDateTime, Time } from '@internationalized/date'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { updateAppConfig } from '#app'
 import DatePicker from '../../src/runtime/components/DatePicker.vue'
@@ -110,7 +110,7 @@ describe('datePicker', () => {
 
   it.each([{ range: false, timeOnly: false }, { range: true, timeOnly: false }, { range: false, timeOnly: true }])('renders its $range/$timeOnly panel inline when portal is false', async (mode) => {
     wrapper = await mountSuspended(DatePicker, { props: { ...mode, open: true, portal: false, positioning: { side: 'top', align: 'end' } } })
-    expect(wrapper.find('[role=dialog]').exists()).toBe(true)
+    await vi.waitFor(() => expect(wrapper!.find('[role=dialog]').exists()).toBe(true))
     expect(wrapper.find('[role=dialog]').attributes('data-side')).toBe('top')
   })
 

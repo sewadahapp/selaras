@@ -134,7 +134,8 @@ test('collapsed labels open on hover and focus without breaking links or child f
   await account.focus()
   await expect(page.getByRole('tooltip', { includeHidden: true })).toHaveText('Account')
   await page.keyboard.press('Escape')
-  await page.getByRole('button', { name: 'Team', exact: true }).click()
+  // A mouse click would first open the flyout on hover, then toggle it closed.
+  await page.getByRole('button', { name: 'Team', exact: true }).press('Enter')
   await expect(page.getByRole('link', { name: 'Members' })).toBeVisible()
   await expect(page.locator('[role="dialog"][data-side="left"]')).toBeVisible()
   await page.keyboard.press('Escape')

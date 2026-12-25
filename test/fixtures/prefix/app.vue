@@ -100,7 +100,8 @@ function updateNestedTokens() {
       as="section"
       :tokens="{ light: { colors: { enterprise: { fill: 'rgb(9 8 7)', onFill: 'white', subtle: 'rgb(20 19 18)', onSubtle: 'white', text: 'rgb(9 8 7)', border: 'rgb(9 8 7)' } } } }"
     >
-      <SPopover :open="true">
+      <!-- Always-open popovers would sit above the mobile dialogs and take their Escape key. -->
+      <SPopover v-if="!route.query.mobile" :open="true">
         <template #default>
           <button id="scoped-popover-trigger">
             Scoped popover
@@ -192,6 +193,7 @@ function updateNestedTokens() {
       </STheme>
     </STheme>
     <STheme
+      v-if="!route.query.mobile"
       as="section"
       :tokens="nestedTokens"
     >
